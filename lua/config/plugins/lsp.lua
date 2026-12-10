@@ -42,7 +42,7 @@ return {
       -- Rust
       vim.lsp.config("rust_analyzer", {
         capabilities = capabilities,
-        cmd = { "/nix/store/17zvb7nfsz9x184ilpygcwrjc4hrcwjr-rustup-1.28.2/bin/rust-analyzer" },
+        cmd = { "rust-analyzer" },
         settings = {
           ["rust-analyzer"] = {
             cargo = { allFeatures = true },
@@ -57,6 +57,9 @@ return {
       vim.lsp.config("clangd", {
         capabilities = capabilities,
         cmd = { "clangd", "--background-index" },
+        formatting = {
+          command = { "clang_format" },
+        },
       })
       vim.lsp.enable("clangd")
 
@@ -72,6 +75,20 @@ return {
         },
       })
       vim.lsp.enable("nil_ls")
+
+      -- Python
+      vim.lsp.config("pyright", {
+        capabilities = capabilities,
+        settings = {
+          python = {
+            analysis = {
+              typeCheckingMode = "basic",
+            },
+          },
+        },
+      })
+
+      vim.lsp.enable("pyright")
 
 
       -- Format on save
